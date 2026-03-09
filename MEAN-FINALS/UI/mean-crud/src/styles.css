@@ -1,0 +1,123 @@
+/* ============================================================
+   BMO's Book Vault — Adventure Time Enhanced Theme
+   Place this content in: src/styles.css
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:ital,wght@0,400;0,700;0,800;0,900;1,700&display=swap');
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --sky-top:    #87CEEB;
+  --sky-mid:    #b8e4f7;
+  --sky-bottom: #d4f0ff;
+  --sky-dark:   #0277bd;
+
+  --grass:       #5cb85c;
+  --grass-mid:   #4cae4c;
+  --grass-dark:  #2e7d32;
+  --grass-light: #8bc34a;
+
+  --yellow:      #FFE135;
+  --yellow-dark: #e6a817;
+  --yellow-pale: #fff9c4;
+
+  --pink:        #FF6B9D;
+  --pink-dark:   #c2185b;
+  --pink-light:  #fce4ec;
+
+  --teal:        #00BCD4;
+  --teal-dark:   #00838f;
+  --teal-light:  #e0f7fa;
+
+  --purple:      #CE93D8;
+  --purple-dark: #7b1fa2;
+  --purple-light:#f3e5f5;
+
+  --orange:      #FF8A65;
+  --orange-dark: #e64a19;
+
+  --red:         #EF5350;
+  --red-dark:    #b71c1c;
+
+  --cream:       #FFFDE7;
+  --white:       #FFFFFF;
+  --black:       #1A1A2E;
+  --ink:         #2C1810;
+
+  --outline-thin:   2px solid var(--ink);
+  --outline:        3px solid var(--ink);
+  --outline-thick:  4px solid var(--ink);
+  --outline-heavy:  5px solid var(--ink);
+
+  --shadow-sm:  3px 3px 0 var(--ink);
+  --shadow:     5px 5px 0 var(--ink);
+  --shadow-lg:  7px 7px 0 var(--ink);
+  --shadow-xl: 10px 10px 0 var(--ink);
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Body / Sky Background ──────────────────────────────────── */
+body {
+  font-family: 'Nunito', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 120px;
+  overflow-x: hidden;
+  cursor: default;
+
+  background-color: var(--sky-top);
+  background-image:
+    /* Sun */
+    radial-gradient(circle at 88% 12%, #FFE135 55px, #FFD700 56px, transparent 80px),
+    /* Sun glow */
+    radial-gradient(circle at 88% 12%, rgba(255,225,53,0.3) 90px, transparent 120px),
+    /* Clouds group 1 */
+    radial-gradient(circle at 12% 18%, white 55px, transparent 56px),
+    radial-gradient(circle at 16% 16%, white 70px, transparent 71px),
+    radial-gradient(circle at 20% 19%, white 50px, transparent 51px),
+    radial-gradient(circle at 14% 22%, white 40px, transparent 41px),
+    /* Clouds group 2 */
+    radial-gradient(circle at 52% 8%,  white 45px, transparent 46px),
+    radial-gradient(circle at 56% 7%,  white 60px, transparent 61px),
+    radial-gradient(circle at 60% 9%,  white 40px, transparent 41px),
+    /* Clouds group 3 */
+    radial-gradient(circle at 35% 14%, white 35px, transparent 36px),
+    radial-gradient(circle at 38% 13%, white 50px, transparent 51px),
+    radial-gradient(circle at 42% 15%, white 30px, transparent 31px),
+    /* Sky gradient */
+    linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 60%, var(--sky-bottom) 100%);
+}
+
+/* ── Layered Grass Hills ────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  bottom: 0; left: -5%; right: -5%;
+  height: 130px;
+  background: var(--grass-light);
+  border-radius: 60% 60% 0 0 / 40px 40px 0 0;
+  border-top: var(--outline-thick);
+  z-index: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 0; left: -10%; right: -10%;
+  height: 90px;
+  background: var(--grass);
+  border-radius: 50% 55% 0 0 / 30px 30px 0 0;
+  border-top: var(--outline-thick);
+  z-index: 1;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--sky-mid); }
+::-webkit-scrollbar-thumb {
+  background: var(--teal);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--teal-dark); }

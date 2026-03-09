@@ -1,0 +1,154 @@
+<!-- Stars -->
+<div class="star"></div>
+<div class="star"></div>
+<div class="star"></div>
+
+<div class="app-wrapper">
+
+  <!-- HEADER -->
+  <div class="app-header">
+    <div class="bmo-face">
+      <div class="bmo-ear left"></div>
+      <div class="bmo-ear right"></div>
+      <div class="bmo-screen">BMO</div>
+      <div class="bmo-buttons">
+        <div class="bmo-btn-dot"></div>
+        <div class="bmo-btn-dot"></div>
+        <div class="bmo-btn-dot"></div>
+      </div>
+    </div>
+    <h1 class="app-title">BMO's Book Vault</h1>
+    <p class="app-subtitle">Mathematical! Every book is an adventure~</p>
+  </div>
+
+  <!-- ADD BOOK PANEL -->
+  <div class="panel">
+    <div class="panel-title">
+      <div class="panel-icon" style="background:var(--grass);">+</div>
+      Add a New Book
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Book Title</label>
+        <input [(ngModel)]="newTitle" placeholder="e.g. Finn's Great Quest..."
+               (keydown.enter)="addBook()" />
+      </div>
+      <div class="form-group">
+        <label>Author</label>
+        <input [(ngModel)]="newAuthor" placeholder="e.g. Jake the Dog" />
+      </div>
+      <div class="form-group">
+        <label>Genre</label>
+        <select [(ngModel)]="newGenre">
+          <option value="">-- Pick a genre --</option>
+          <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Price ($)</label>
+        <input [(ngModel)]="newPrice" type="number" min="0" step="0.01"
+               placeholder="e.g. 12.99" />
+      </div>
+      <div class="form-group full">
+        <label>Description</label>
+        <textarea [(ngModel)]="newDesc" placeholder="What's this book about?"></textarea>
+      </div>
+    </div>
+
+    <button class="btn btn-add" (click)="addBook()">Add Book to the Vault!</button>
+  </div>
+
+  <!-- BOOK COLLECTION PANEL -->
+  <div class="panel">
+    <div class="panel-title">
+      <div class="panel-icon" style="background:var(--yellow);">*</div>
+      The Book Collection
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-bar">
+      <div class="stat-chip">{{ books.length }} Book{{ books.length !== 1 ? 's' : '' }}</div>
+      <div class="stat-chip">Vault Value: ${{ totalValue }}</div>
+      <div class="stat-chip" *ngIf="searchQuery">
+        {{ filteredBooks.length }} result{{ filteredBooks.length !== 1 ? 's' : '' }}
+      </div>
+    </div>
+
+    <!-- Search -->
+    <div class="search-wrap">
+      <input [(ngModel)]="searchQuery" placeholder="Search by title, author or genre..." />
+    </div>
+
+    <!-- Book Cards -->
+    <div class="books-grid">
+      @for (book of filteredBooks; track book.id) {
+        <div class="book-card" [style.--card-accent]="getAccent(book.id)">
+          <div class="book-spine" [style.background]="getAccent(book.id) + '20'">
+            [  ]
+          </div>
+          <div class="book-info">
+            <div class="book-title">{{ book.title }}</div>
+            <div class="book-meta">
+              <span class="badge badge-author" *ngIf="book.author">{{ book.author }}</span>
+              <span class="badge badge-genre"  *ngIf="book.genre">{{ book.genre }}</span>
+              <span class="badge badge-price">${{ book.price.toFixed(2) }}</span>
+            </div>
+            <div class="book-desc" *ngIf="book.desc">{{ book.desc }}</div>
+          </div>
+          <div class="book-actions">
+            <button class="btn btn-edit"   (click)="openEdit(book.id)">Edit</button>
+            <button class="btn btn-delete" (click)="deleteBook(book.id)">Delete</button>
+          </div>
+        </div>
+      } @empty {
+        <div class="empty-state">
+          <div class="empty-icon">[ ]</div>
+          <p>{{ searchQuery ? 'No books match your search!' : 'No books yet! Add one above~' }}</p>
+        </div>
+      }
+    </div>
+  </div>
+
+</div><!-- /.app-wrapper -->
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" [class.open]="editModalOpen" (click)="closeEdit()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal-title">Edit Book</div>
+
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Book Title</label>
+        <input [(ngModel)]="editTitle" placeholder="Book Title" />
+      </div>
+      <div class="form-group">
+        <label>Author</label>
+        <input [(ngModel)]="editAuthor" placeholder="Author Name" />
+      </div>
+      <div class="form-group">
+        <label>Genre</label>
+        <select [(ngModel)]="editGenre">
+          <option value="">-- Pick a genre --</option>
+          <option *ngFor="let g of genres" [value]="g">{{ g }}</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Price ($)</label>
+        <input [(ngModel)]="editPrice" type="number" min="0" step="0.01" />
+      </div>
+      <div class="form-group full">
+        <label>Description</label>
+        <textarea [(ngModel)]="editDesc"></textarea>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" (click)="closeEdit()">Cancel</button>
+      <button class="btn btn-save"   (click)="saveEdit()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" [class.show]="toastVisible">{{ toastMessage }}</div>

@@ -1,0 +1,21 @@
+# Create .gitignore with common Angular ignores
+cat > .gitignore << EOF
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.angular/
+
+# Environment files
+.env
+*.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+EOF
